@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Digital Notice Board</title>
+</head>
+<body>
+  <h1>Notices</h1>
+  <ul id="notice-list"></ul>
+  <script>
+    fetch('/notices')
+      .then(res => res.json())
+      .then(data => {
+        const list = document.getElementById('notice-list');
+        data.forEach(n => {
+          const li = document.createElement('li');
+          li.textContent = `${n.title}: ${n.content}`;
+          list.appendChild(li);
+        });
+      });
+  </script>
+</body>
+</html>
